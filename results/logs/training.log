@@ -1,0 +1,85 @@
+2025-05-25 22:36:13 - main - INFO - Radar Signal Classification
+2025-05-25 22:36:13 - main - INFO - ==================================================
+2025-05-25 22:36:13 - main - INFO - Training Dataset: /Users/felixsuarez/Desktop/RadComOta2.45GHz.hdf5
+2025-05-25 22:36:13 - main - INFO - Testing Dataset: Split from training
+2025-05-25 22:36:13 - main - INFO - Data Percentage: 0.317
+2025-05-25 22:36:13 - main - INFO - Samples Per Class: 25677
+2025-05-25 22:36:13 - main - INFO - Model Type: tf
+2025-05-25 22:36:13 - main - INFO - Epochs: 30
+2025-05-25 22:36:13 - main - INFO - Batch Size: 64
+2025-05-25 22:36:13 - main - INFO - Cross Validation: False
+2025-05-25 22:36:13 - main - INFO - Use Class Weights: True
+2025-05-25 22:36:13 - main - INFO - Use Early Stopping: True
+2025-05-25 22:36:13 - main - INFO - ==================================================
+2025-05-25 22:36:13 - main - INFO - Initializing data loader...
+2025-05-25 22:36:13 - main - INFO - Loading and preprocessing data...
+2025-05-25 22:36:13 - src.data_loader - INFO - Loading data from /Users/felixsuarez/Desktop/RadComOta2.45GHz.hdf5
+2025-05-25 22:36:21 - src.data_loader - INFO - Total keys in the HDF5 file: 567000
+2025-05-25 23:08:10 - src.data_loader - INFO - Class distribution: {np.str_('AM-DSB_AM radio'): np.int64(25677), np.str_('AM-SSB_AM radio'): np.int64(25677), np.str_('ASK_short-range'): np.int64(25677), np.str_('BPSK_SATCOM'): np.int64(25677), np.str_('FMCW_Radar Altimeter'): np.int64(25677), np.str_('PULSED_Air-Ground-MTI'): np.int64(25677), np.str_('PULSED_Airborne-detection'): np.int64(25677), np.str_('PULSED_Airborne-range'): np.int64(25677), np.str_('PULSED_Ground mapping'): np.int64(25677)}
+2025-05-25 23:12:17 - src.data_loader - INFO - Splitting data into train, validation and test sets
+2025-05-25 23:12:17 - src.data_loader - INFO - X_train shape: (161765, 7936)
+2025-05-25 23:12:17 - src.data_loader - INFO - X_val shape: (34664, 7936)
+2025-05-25 23:12:17 - src.data_loader - INFO - X_test shape: (34664, 7936)
+2025-05-25 23:12:17 - src.data_loader - INFO - Number of classes: 9
+2025-05-25 23:12:17 - src.data_loader - INFO - Class names: ['AM-DSB_AM radio' 'AM-SSB_AM radio' 'ASK_short-range' 'BPSK_SATCOM'
+ 'FMCW_Radar Altimeter' 'PULSED_Air-Ground-MTI'
+ 'PULSED_Airborne-detection' 'PULSED_Airborne-range'
+ 'PULSED_Ground mapping']
+2025-05-25 23:12:18 - main - INFO - X_train shape: (161765, 7936)
+2025-05-25 23:12:18 - main - INFO - X_val shape: (34664, 7936)
+2025-05-25 23:12:18 - main - INFO - X_test shape: (34664, 7936)
+2025-05-25 23:12:18 - main - INFO - Number of classes: 9
+2025-05-25 23:12:18 - main - INFO - Plotting class distributions...
+2025-05-25 23:12:19 - src.utils - INFO - Train/test distribution comparison plot saved to results/plots/train_test_distribution.png
+2025-05-25 23:12:19 - main - INFO - Initializing model trainer...
+2025-05-25 23:12:19 - main - INFO - Training single model...
+2025-05-25 23:12:19 - src.train - INFO - Training data: (161765, 7936), (161765,)
+2025-05-25 23:12:19 - src.train - INFO - Validation data: (34664, 7936), (34664,)
+2025-05-25 23:12:19 - src.train - INFO - Testing data: (34664, 7936), (34664,)
+2025-05-25 23:12:19 - src.train - INFO - Class weights:
+2025-05-25 23:12:19 - src.train - INFO - Class 0: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 1: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 2: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 3: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 4: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 5: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 6: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 7: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Class 8: 1.0000
+2025-05-25 23:12:19 - src.train - INFO - Creating model...
+2025-05-25 23:12:19 - src.model - INFO - Model: "sequential"
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Layer (type)                         ┃ Output Shape                ┃         Param # ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ dense (Dense)                        │ (None, 128)                 │       1,015,936 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ batch_normalization                  │ (None, 128)                 │             512 │
+│ (BatchNormalization)                 │                             │                 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout (Dropout)                    │ (None, 128)                 │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_1 (Dense)                      │ (None, 64)                  │           8,256 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ batch_normalization_1                │ (None, 64)                  │             256 │
+│ (BatchNormalization)                 │                             │                 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dropout_1 (Dropout)                  │ (None, 64)                  │               0 │
+├──────────────────────────────────────┼─────────────────────────────┼─────────────────┤
+│ dense_2 (Dense)                      │ (None, 9)                   │             585 │
+└──────────────────────────────────────┴─────────────────────────────┴─────────────────┘
+ Total params: 1,025,545 (3.91 MB)
+ Trainable params: 1,025,161 (3.91 MB)
+ Non-trainable params: 384 (1.50 KB)
+
+2025-05-25 23:12:19 - src.train - INFO - Training model for 30 epochs with batch size 64
+2025-05-25 23:12:19 - src.model - INFO - Starting training for 30 epochs with batch size 64
+2025-05-25 23:12:19 - src.model - INFO - Using class weights: {np.int64(0): np.float64(0.9999938179255431), np.int64(1): np.float64(0.9999938179255431), np.int64(2): np.float64(0.9999938179255431), np.int64(3): np.float64(0.9999938179255431), np.int64(4): np.float64(0.9999938179255431), np.int64(5): np.float64(0.9999938179255431), np.int64(6): np.float64(1.0000494565956553), np.int64(7): np.float64(0.9999938179255431), np.int64(8): np.float64(0.9999938179255431)}
+2025-05-25 23:32:37 - src.train - INFO - Evaluating model on test data
+2025-05-25 23:32:37 - src.model - INFO - Evaluating model on test data
+2025-05-25 23:32:45 - src.train - INFO - Test accuracy: 0.7366
+2025-05-25 23:32:47 - src.model - INFO - Model saved to results/models/final_model.h5
+2025-05-25 23:32:48 - src.train - INFO - Training completed in 1228.93 seconds
+2025-05-25 23:32:48 - main - INFO - Test accuracy: 0.7366
+
+
+

@@ -1,0 +1,134 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Mexican Hat Wavelet
+Fecha: 25 de mayo de 2025
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Cambios en el Procesamiento de Señales
+- Se implementó el procesamiento usando Mexican Hat wavelet
+- Se eliminó el procesamiento de espectrograma y FFT
+- Se mantiene únicamente la transformada de Mexican Hat
+- Características de salida: 7936 (espectrograma aplanado)
+
+1.2 Modificaciones en la Arquitectura del Modelo
+- Capa de entrada: 7936 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- Capa de salida: 9 neuronas (softmax)
+- BatchNormalization y Dropout implementados
+- Total de parámetros: 1,025,545
+- Parámetros entrenables: 1,025,161
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam (learning rate: 0.0005)
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado
+- Class weights: activado con pesos balanceados
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión en test: 73.66%
+- Pérdida final: 0.6488
+- Tiempo de entrenamiento: 1228.93 segundos
+- Tiempo total de ejecución: 1228.93 segundos
+
+3.2 Rendimiento por Clase
+- AM-DSB_AM radio:
+  * Precisión: 43.05%
+  * Recall: 66.11%
+  * F1-score: 52.15%
+- AM-SSB_AM radio:
+  * Precisión: 36.55%
+  * Recall: 24.77%
+  * F1-score: 29.53%
+- ASK_short-range:
+  * Precisión: 74.73%
+  * Recall: 41.77%
+  * F1-score: 53.59%
+- BPSK_SATCOM:
+  * Precisión: 94.98%
+  * Recall: 69.73%
+  * F1-score: 80.42%
+- FMCW_Radar Altimeter:
+  * Precisión: 68.23%
+  * Recall: 98.52%
+  * F1-score: 80.62%
+- PULSED_Air-Ground-MTI:
+  * Precisión: 71.93%
+  * Recall: 75.46%
+  * F1-score: 73.65%
+- PULSED_Airborne-detection:
+  * Precisión: 97.22%
+  * Recall: 89.82%
+  * F1-score: 93.37%
+- PULSED_Airborne-range:
+  * Precisión: 99.34%
+  * Recall: 98.31%
+  * F1-score: 98.83%
+- PULSED_Ground mapping:
+  * Precisión: 90.52%
+  * Recall: 98.39%
+  * F1-score: 94.29%
+
+3.3 Distribución de Clases
+- AM-DSB_AM radio: 25,677 muestras
+- AM-SSB_AM radio: 25,677 muestras
+- ASK_short-range: 25,677 muestras
+- BPSK_SATCOM: 25,677 muestras
+- FMCW_Radar Altimeter: 25,677 muestras
+- PULSED_Air-Ground-MTI: 25,677 muestras
+- PULSED_Airborne-detection: 25,677 muestras
+- PULSED_Airborne-range: 25,677 muestras
+- PULSED_Ground mapping: 25,677 muestras
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- Época 1: 35.59% accuracy
+- Época 5: 55.70% accuracy
+- Época 10: 58.36% accuracy
+- Época 20: 60.46% accuracy
+- Época 30: 61.44% accuracy
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad del Mexican Hat Wavelet
+- El Mexican Hat wavelet muestra un rendimiento moderado en la clasificación general
+- Excelente rendimiento en señales PULSED (F1-score > 90%)
+- Rendimiento limitado en señales AM y ASK
+- Buena capacidad de discriminación para señales FMCW y BPSK
+
+5.2 Ventajas de la Implementación
+- Arquitectura robusta con más de 1 millón de parámetros
+- Excelente rendimiento en clases PULSED
+- Estabilidad durante el entrenamiento
+- Buen balance entre precisión y recall en la mayoría de las clases
+
+5.3 Áreas de Mejora
+- Bajo rendimiento en señales AM-SSB (F1-score: 29.53%)
+- Precisión moderada en AM-DSB (43.05%)
+- Recall limitado en ASK (41.77%)
+- Necesidad de mejorar la discriminación entre modulaciones AM
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Investigar la combinación del Mexican Hat con características de FFT selectas
+2. Experimentar con diferentes escalas del Mexican Hat wavelet
+3. Implementar técnicas de data augmentation específicas para las clases AM
+4. Explorar arquitecturas más profundas para mejorar la discriminación entre modulaciones AM
+5. Investigar la aplicación de técnicas de interpretabilidad para entender mejor las características del Mexican Hat
+6. Comparar el rendimiento con otras familias de wavelets (Haar, Daubechies, Symlet)
+7. Analizar la relación entre el número de características y la precisión de clasificación
+8. Considerar la implementación de técnicas de ensemble para mejorar la clasificación de señales AM
+9. Investigar la posibilidad de usar características adicionales específicas para cada tipo de modulación AM
+10. Evaluar el impacto de diferentes estrategias de regularización en la clasificación de señales AM 
